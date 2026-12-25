@@ -78,6 +78,7 @@ static void insert_bullet(int x, int y, float direction, wrapper *wrap);
 static HITTABLE_OBJECT *enemies[ENEMY_HITTABLES];
 static HITTABLE_OBJECT *players[PLAYER_HITTABLES];
 
+static wrapper wrap_enemy_none      = DEFINE_WRAPPER(bullet_enemy_none,      move_straight, players, 20, 20, 9999.f);
 static wrapper wrap_enemy_straight  = DEFINE_WRAPPER(bullet_enemy_straight,  move_straight, players, 20, 20, SHOOT_INT);
 static wrapper wrap_enemy_left      = DEFINE_WRAPPER(bullet_enemy_left,      move_straight, players, 20, 20, SHOOT_INT);
 static wrapper wrap_enemy_right     = DEFINE_WRAPPER(bullet_enemy_right,     move_straight, players, 20, 20, SHOOT_INT);
@@ -90,6 +91,7 @@ static wrapper wrap_enemy_cos_wide  = DEFINE_WRAPPER_NAME("bullet_enemy_cos_wide
 static wrapper wrap_enemy_big       = DEFINE_WRAPPER(bullet_enemy_big,       move_big,      players, 20, 20, SHOOT_SLOW);
 static wrapper wrap_enemy_beam      = DEFINE_WRAPPER(bullet_enemy_beam,      move_beam,     players, 20, 20, SHOOT_FAST);
 
+static wrapper wrap_player_none     = DEFINE_WRAPPER_NAME("bullet_player_none", bullet_enemy_none,      move_straight, players, 20, 20, 9999.f);
 static wrapper wrap_player_straight = DEFINE_WRAPPER(bullet_player_straight, move_straight, enemies, 20, 20, SHOOT_FAST);
 static wrapper wrap_player_left     = DEFINE_WRAPPER(bullet_player_left,     move_straight, enemies, 20, 20, SHOOT_FAST);
 static wrapper wrap_player_right    = DEFINE_WRAPPER(bullet_player_right,    move_straight, enemies, 20, 20, SHOOT_FAST);
@@ -104,11 +106,13 @@ static wrapper wrap_player_beam     = DEFINE_WRAPPER(bullet_player_beam,     mov
 static wrapper wrap_player_parabola = DEFINE_WRAPPER(bullet_player_parabola, move_parabola, enemies, 20, 20, 0.35);
 
 static wrapper *wrappers[] = {
+	&wrap_enemy_none,
 	&wrap_enemy_straight,
 	&wrap_enemy_left,
 	&wrap_enemy_right,
 	&wrap_enemy_spin,
 	&wrap_enemy_flower,
+	&wrap_player_none,
 	&wrap_player_straight,
 	&wrap_player_left,
 	&wrap_player_right,
@@ -475,6 +479,13 @@ static void insert_bullet(int x, int y, float direction, wrapper *wrap)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+
+void bullet_enemy_none(int x, int y, int level)
+{
+	(void)x;
+	(void)y;
+	(void)level;
+}
 
 void bullet_enemy_straight(int x, int y, int level)
 {

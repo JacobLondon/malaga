@@ -293,12 +293,24 @@ void game_update(void)
 				enemies[i].shoot(enemies[i].x, enemies[i].y, enemies[i].level);
 				enemies[i].lastshottime = now;
 			}
-		}
 
-		if (CheckCollisionRecs(*(Rectangle *)&enemies[i], *(Rectangle *)&player)) {
-			if (now - player.lasttouchtime > 1.f) {
-				player.lasttouchtime = now;
-				player_took_damage(&player);
+			Rectangle enemy_rec = {
+				(float)(enemies[i].x - enemies[i].width / 2),
+				(float)(enemies[i].y - enemies[i].height / 2),
+				(float)enemies[i].width,
+				(float)enemies[i].height
+			};
+			Rectangle player_rec = {
+				(float)(player.x - player.width / 2),
+				(float)(player.y - player.height / 2),
+				(float)player.width,
+				(float)player.height
+			};
+			if (CheckCollisionRecs(enemy_rec, player_rec)) {
+				if (now - player.lasttouchtime > 1.f) {
+					player.lasttouchtime = now;
+					player_took_damage(&player);
+				}
 			}
 		}
 	}
@@ -494,13 +506,25 @@ static void encounter_next(void)
 static bool encounter_done(void)
 {
 	int i;
+	bool has_combat_enemies = false;
 
 	if (encounterndx == -1) {
 		return true;
 	}
 
-	// below screen or <= 0 hp means dead
 	for (i = 0; i < enemy_count; i++) {
+		if (!enemies[i].is_debris) {
+			has_combat_enemies = true;
+			break;
+		}
+	}
+
+	// below screen or <= 0 hp means dead; when combat enemies are present,
+	// lingering/stationary debris does not block finishing the round
+	for (i = 0; i < enemy_count; i++) {
+		if (has_combat_enemies && enemies[i].is_debris) {
+			continue;
+		}
 		if (enemies[i].hp > 0) {
 			return false;
 		}
@@ -521,6 +545,13 @@ void player_took_damage(player_data *pd)
 void enemy_took_damage(enemy_data *ed)
 {
 	assert(ed);
+	if (ed->is_debris) {
+		if (!ed->indestructible) {
+			ed->hp -= 1;
+		}
+		return;
+	}
+
 	score_increase_points();
 	ed->hp -= 1;
 
@@ -677,8 +708,16 @@ static void enemy_new(enemy_data *self, encounter *enc)
 	self->speed = enc->definition->speed;
 	self->shotperiod = bullet_lookup_timeout(enc->definition->shoot);
 	self->spawntime = enc->spawntime;
+	self->is_debris = enc->definition->is_debris;
+	self->indestructible = enc->definition->indestructible;
 
-	tex = texture_man_load_or_default(&texman, enc->definition->pngname, self->width, self->height, RED);
+	tex = texture_man_load_or_default(
+		&texman,
+		enc->definition->pngname,
+		self->width,
+		self->height,
+		self->is_debris ? DARKGRAY : RED
+	);
 	self->width = tex->width;
 	self->height = tex->height;
 

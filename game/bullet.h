@@ -55,6 +55,9 @@ void bullet_track_hittable_player(void *hittable);
 
 // SHOOT FUNCS ////////////////////////////////////////////////////////////////
 
+// no-op shooter (used by floating debris)
+void bullet_enemy_none(int x, int y, int level);
+
 // straight bullets, shot by enemy
 void bullet_enemy_straight(int x, int y, int level);
 void bullet_enemy_left(int x, int y, int level);

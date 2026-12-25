@@ -32,6 +32,7 @@ Enemy Moves:
 - downstoptrack_r
 
 Bullet Types:
+- none (used by floating debris)
 - straight
 - left
 - right
@@ -74,6 +75,9 @@ local enemy_default_args = {
 	meta=0,
 	level=0,
 	png=nil,
+	debris=false,
+	width=nil,
+	height=nil,
 }
 function M.enemy(t)
 	setmetatable(t, {__index=enemy_default_args})
@@ -85,6 +89,19 @@ function M.enemy(t)
 	local meta = t[6] or t.meta
 	local level = t[7] or t.level
 	local png = t[8] or t.png
+	local extras = ""
+	if png then
+		extras = extras .. string.format("\npng %s", png)
+	end
+	if t.debris then
+		extras = extras .. "\ndebris 1"
+	end
+	if t.width then
+		extras = extras .. string.format("\nwidth %d", t.width)
+	end
+	if t.height then
+		extras = extras .. string.format("\nheight %d", t.height)
+	end
 	local s = string.format([[
 (
 name %s
@@ -94,9 +111,31 @@ hp %d
 speed %d
 meta %f
 level %d%s
-)]], name, shoot, move, hp, speed, meta,
-			level, png and string.format("\npng %s", png) or "")
+)]], name, shoot, move, hp, speed, meta, level, extras)
 	table.insert(enemies, s)
+end
+
+local debris_default_args = {
+	name=nil,
+	shoot='none',
+	move='down',
+	hp=0, -- 0 = indestructible (infinite HP); >0 = heavy damage sponge
+	speed=2,
+	meta=0,
+	level=0,
+	png='asteroid9.png',
+	debris=true,
+	width=115,
+	height=95,
+}
+function M.debris(t)
+	for k, v in pairs(debris_default_args) do
+		if t[k] == nil then
+			t[k] = v
+		end
+	end
+	t.debris = true
+	M.enemy(t)
 end
 
 function M.defencounter(name)

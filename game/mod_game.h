@@ -58,6 +58,8 @@ typedef struct enemy_data_tag {
 	float lastshottime;
 	float spawntime; // s
 	float _timestamp;
+	bool is_debris;
+	bool indestructible;
 	so *object;
 } enemy_data;
 
@@ -68,6 +70,8 @@ typedef struct enemy_definition_tag {
 	int height;
 	int hp;
 	int level;
+	bool is_debris;
+	bool indestructible;
 	// percent -> pixels
 	union {
 		float downstop;

@@ -227,6 +227,10 @@ encounter **map_init(const char *mapfilename, struct MapHeader *out)
 					enemy_template.pngname = strdup(defenemyasset);
 					assert(enemy_template.pngname);
 				}
+				if (enemy_template.is_debris && enemy_template.hp <= 0) {
+					enemy_template.indestructible = true;
+					enemy_template.hp = 999999;
+				}
 				parray_push(enemies, make_enemy(&enemy_template));
 
 				// this section has at least been parsed successfully at least once
@@ -306,6 +310,15 @@ encounter **map_init(const char *mapfilename, struct MapHeader *out)
 				else if (strcmp(lhs, "height") == 0) {
 					if (sscanf(rhs, "%d", &whole) == 1) {
 						enemy_template.height = whole;
+					}
+					else {
+						msg_warning("%s:%zu Could not parse int: `%s'", mapfilename, lineno, rhs);
+						goto fail;
+					}
+				}
+				else if (strcmp(lhs, "debris") == 0) {
+					if (sscanf(rhs, "%d", &whole) == 1) {
+						enemy_template.is_debris = (whole != 0);
 					}
 					else {
 						msg_warning("%s:%zu Could not parse int: `%s'", mapfilename, lineno, rhs);
