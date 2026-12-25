@@ -49,6 +49,7 @@ typedef struct enemy_data_tag {
 	enemy_move_func move;
 	union {
 		float downstop;
+		float downstoptrack;
 		float horzrightstop;
 		float horzleftstop;
 	} meta;
@@ -70,6 +71,7 @@ typedef struct enemy_definition_tag {
 	// percent -> pixels
 	union {
 		float downstop;
+		float downstoptrack;
 		float horzrightstop;
 		float horzleftstop;
 	} meta;
@@ -120,5 +122,9 @@ void enemy_move_horzright(struct enemy_data_tag *en);
 void enemy_move_horzleft(struct enemy_data_tag *en);
 void enemy_move_horzrightstop(struct enemy_data_tag *en);
 void enemy_move_horzleftstop(struct enemy_data_tag *en);
+void enemy_move_track(struct enemy_data_tag *en);
+void enemy_move_downstoptrack(struct enemy_data_tag *en);
+void enemy_move_downstoptrack_l(struct enemy_data_tag *en);
+void enemy_move_downstoptrack_r(struct enemy_data_tag *en);
 
 #endif // MG_GAME_H

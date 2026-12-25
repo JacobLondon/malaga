@@ -107,7 +107,7 @@ m.generate()
 
 Reference values supported by `mg.lua`, `game/map.c`, `game/atmos.c`, `game/mod_game.c`, and `game/bullet.c`:
 - **Atmospheres (`m.header`):** `Default`, `Asteroid`, `Dark`, `Sunspot`, `Flyby`, `PlanetField`, `Ruins`
-- **Enemy `move`:** `down`, `downleft`, `downright`, `downsin`, `downcos`, `downstop`, `horzright`, `horzleft`, `horzrightstop`, `horzleftstop` (`meta` sets stop duration in seconds for `*stop` moves)
+- **Enemy `move`:** `down`, `downleft`, `downright`, `downsin`, `downcos`, `downstop`, `horzright`, `horzleft`, `horzrightstop`, `horzleftstop`, `track`, `downstoptrack`, `downstoptrack_l`, `downstoptrack_r` (`meta` sets stop duration in seconds for `*stop*` moves)
 - **Enemy `shoot`** (`mg.lua` prepends `bullet_enemy_`): `straight`, `left`, `right`, `spin`, `flower`, `sin`, `sin_wide`, `cos`, `cos_wide`, `big`, `beam`
 - **Encounter limits:** At most `ENCOUNTER_ENEMIES_MAX` (32) enemies per `m.defencounter` block.
 - **Coordinates:** `x` and `y` in `m.encounter` are percentages (`0`–`100`). Note that `enemy_new()` in `game/mod_game.c` currently scales both `x` and `y` by `screen_width`.

@@ -66,6 +66,10 @@ static enemy_move_lookup move_lookup[] = {
 	{"horzleft", enemy_move_horzleft},
 	{"horzrightstop", enemy_move_horzrightstop},
 	{"horzleftstop", enemy_move_horzleftstop},
+	{"track", enemy_move_track},
+	{"downstoptrack", enemy_move_downstoptrack},
+	{"downstoptrack_l", enemy_move_downstoptrack_l},
+	{"downstoptrack_r", enemy_move_downstoptrack_r},
 	{NULL, NULL}
 };
 
@@ -770,6 +774,71 @@ void enemy_move_horzleftstop(struct enemy_data_tag *en)
 	if (now - en->_timestamp < en->meta.horzleftstop) {
 		en->x -= en->speed;
 	}
+}
+
+static void track_player_x(struct enemy_data_tag *en, int offset)
+{
+	int min_x = en->width / 2;
+	int max_x = screen_width - en->width / 2;
+	int target_x = player.x + offset;
+	int step = (int)en->speed;
+
+	if (step < 1) {
+		step = 1;
+	}
+	if (target_x < min_x) {
+		target_x = min_x;
+	}
+	else if (target_x > max_x) {
+		target_x = max_x;
+	}
+
+	if (en->x < target_x) {
+		en->x += step;
+		if (en->x > target_x) {
+			en->x = target_x;
+		}
+	}
+	else if (en->x > target_x) {
+		en->x -= step;
+		if (en->x < target_x) {
+			en->x = target_x;
+		}
+	}
+}
+
+static void move_downstop_then_track(struct enemy_data_tag *en, int offset)
+{
+	if (en->_timestamp == 0.f) {
+		en->_timestamp = now;
+	}
+
+	if (now - en->_timestamp < en->meta.downstoptrack) {
+		en->y += en->speed;
+	}
+	else {
+		track_player_x(en, offset);
+	}
+}
+
+void enemy_move_track(struct enemy_data_tag *en)
+{
+	track_player_x(en, 0);
+}
+
+void enemy_move_downstoptrack(struct enemy_data_tag *en)
+{
+	move_downstop_then_track(en, 0);
+}
+
+void enemy_move_downstoptrack_l(struct enemy_data_tag *en)
+{
+	move_downstop_then_track(en, -72);
+}
+
+void enemy_move_downstoptrack_r(struct enemy_data_tag *en)
+{
+	move_downstop_then_track(en, 72);
 }
 
 static void detonations_cleanup(void)

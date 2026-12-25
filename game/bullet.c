@@ -561,6 +561,24 @@ void bullet_enemy_flower(int x, int y, int level)
 		bullet_enemy_spin(x, y, 1);
 		bullet_enemy_big(x, y, 0);
 		break;
+	case 996: {
+		// Aegis Core boss: alternates wide pressure curtains and triple beam corridors
+		int phase = ((int)(now * 0.45)) % 2;
+		if (phase == 0) {
+			// Flanking heavy volleys + sweeping center spin to force horizontal movement
+			bullet_enemy_big(x - 110, y + 20, 1);
+			bullet_enemy_big(x + 110, y + 20, 1);
+			bullet_enemy_spin(x, y + 30, 2);
+		}
+		else {
+			// Triple laser corridor + diagonal flower burst
+			bullet_enemy_beam(x - 120, y, 0);
+			bullet_enemy_beam(x, y, 1);
+			bullet_enemy_beam(x + 120, y, 0);
+			bullet_enemy_flower(x, y, 1);
+		}
+		break;
+	}
 	default: // fallthrough
 	case 2:
 		insert_bullet(x, y, 0, &wrap_enemy_flower);

@@ -26,6 +26,10 @@ Enemy Moves:
 - horzleft
 - horzrightstop
 - horzleftstop
+- track
+- downstoptrack
+- downstoptrack_l
+- downstoptrack_r
 
 Bullet Types:
 - straight
