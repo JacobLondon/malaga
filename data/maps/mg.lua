@@ -6,6 +6,14 @@ How to:
 Note:
 An DefineEncounter can have at most 32 Encounters. Subject to change.
 
+Atmospheres (header):
+- Default
+- Asteroid
+- Dark
+- Sunspot
+- Flyby
+- PlanetField
+
 Enemy Moves:
 - down
 - downleft

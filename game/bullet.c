@@ -526,6 +526,7 @@ void bullet_enemy_spin(int x, int y, int level)
 void bullet_enemy_flower(int x, int y, int level)
 {
 	switch (level) {
+	// boss shooting types
 	case 999:
 		bullet_enemy_beam(x, y, 1);
 		bullet_enemy_flower(x + 100, y, 2);
