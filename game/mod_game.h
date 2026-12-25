@@ -44,6 +44,7 @@ typedef struct enemy_data_tag {
 	int height;
 	int hp;
 	// end HITTABLE_OBJECT
+	int max_hp;
 	int level;
 	shoot_func shoot;
 	enemy_move_func move;

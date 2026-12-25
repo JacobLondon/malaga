@@ -7,10 +7,12 @@
 #include "drop.h"
 #include "drop_manager.h"
 
-#define PLAYER_DEFAULT_SPEED 650
+#define PLAYER_DEFAULT_SPEED 420
 #define PLAYER_SIZE 25
 #define ENEMY_SIZE 35
 #define ENEMIES_MAX 32
+#define ENEMY_HEALTHBAR_MIN_HP 10
+#define ENEMY_HEALTHBAR_HEIGHT 10
 #define TEXT_FONTSIZE 30
 #define MODE_COUNT 3 /* Number of total modes. This isn't a great way to label this */
 
@@ -19,6 +21,7 @@
 #define TROUBLE_MODE_MULT_DEFAULT 2
 
 static void draw_health(int player_number, int hp);
+static void draw_enemy_health(const enemy_data *ed);
 static void draw_mode(int do_draw, const char *text, int height);
 static void draw_bullet_name(const char *name, int level);
 
@@ -149,7 +152,7 @@ void game_cleanup(void)
 void game_update(void)
 {
 	size_t i;
-	float dir;
+	float dir0, dir1, dir;
 
 	screen_width = GetScreenWidth();
 	screen_height = GetScreenHeight();
@@ -160,7 +163,12 @@ void game_update(void)
 	// move player
 	if (!gamelost) {
 		rlu_input_prescan(0);
-		dir = rlu_input_axis(0, RLU_KEY_STICK_LEFT_X);
+		dir0 = rlu_input_axis(0, RLU_KEY_STICK_LEFT_X);
+		dir1 = rlu_input_axis(0, RLU_KEY_STICK_RIGHT_X);
+		dir = dir0 + dir1;
+		if (dir > 1.f) dir = 1.f;
+		if (dir < -1.f) dir = -1.f;
+
 		if (dir < 0) {
 			if ((player.x >= player.width / 2)) {
 				player.x += (GetFrameTime() * player.speed * dir);
@@ -185,7 +193,12 @@ void game_update(void)
 			}
 		}
 
-		dir = rlu_input_axis(0, RLU_KEY_STICK_LEFT_Y);
+		dir0 = rlu_input_axis(0, RLU_KEY_STICK_LEFT_Y);
+		dir1 = rlu_input_axis(0, RLU_KEY_STICK_RIGHT_Y);
+		dir = dir0 + dir1;
+		if (dir > 1.f) dir = 1.f;
+		if (dir < -1.f) dir = -1.f;
+
 		if (dir < 0) {
 			if ((player.y >= player.height / 2)) {
 				player.y += (GetFrameTime() * player.speed * dir);
@@ -258,9 +271,9 @@ void game_update(void)
 		else DrawText("DETECTED BUTTON: NONE", 10, 430, 10, GRAY);
 	}*/
 
+	// always shooting unless the game is lost
 	if (gamelost == false) {
-		dir = rlu_input_axis(0, RLU_KEY_TRIGGER_RIGHT);
-		if (dir != -1.0f && (now - player.lastshottime > player.shotperiod)) {
+		if (now - player.lastshottime > player.shotperiod) {
 			player.shoot(player.x, player.y, player.level);
 			player.lastshottime = now;
 		}
@@ -360,6 +373,7 @@ void game_draw(void)
 		if (enemies[i].hp >= 0 && (now - encounter_starttime >= enemies[i].spawntime)) {
 			so_set_pos(enemies[i].object, enemies[i].x - enemies[i].width / 2, enemies[i].y - enemies[i].height / 2);
 			so_draw(enemies[i].object);
+			draw_enemy_health(&enemies[i]);
 		}
 	}
 
@@ -422,6 +436,51 @@ static void draw_health(int player_number, int hp)
 	// text
 	snprintf(health, sizeof(health), "HP %d", hp);
 	DrawText(health, 5, y, TEXT_FONTSIZE, WHITE);
+}
+
+// health bar
+static void draw_enemy_health(const enemy_data *ed)
+{
+	int bar_x;
+	int bar_y;
+	int fill_width;
+	Color fg;
+
+	assert(ed);
+	if (ed->indestructible || ed->max_hp <= ENEMY_HEALTHBAR_MIN_HP) {
+		return;
+	}
+
+	// only draw for enemies currently on screen
+	if (ed->x + ed->width / 2 < 0 || ed->x - ed->width / 2 > screen_width ||
+	    ed->y + ed->height / 2 < 0 || ed->y - ed->height / 2 > screen_height) {
+		return;
+	}
+
+	bar_x = ed->x - ed->width / 2;
+	bar_y = ed->y - ed->height / 2 - ENEMY_HEALTHBAR_HEIGHT / 2;
+	if (bar_y < 0) {
+		bar_y = 0;
+	}
+
+	fill_width = 0;
+	if (ed->hp > 0) {
+		fill_width = (int)((float)ed->width * ((float)ed->hp / (float)ed->max_hp));
+		if (fill_width < 1) {
+			fill_width = 1;
+		}
+		else if (fill_width > ed->width) {
+			fill_width = ed->width;
+		}
+	}
+
+	fg = GREEN;
+	fg.a = 200;
+
+	DrawRectangle(bar_x, bar_y, ed->width, ENEMY_HEALTHBAR_HEIGHT, BLACK);
+	if (fill_width > 0) {
+		DrawRectangle(bar_x, bar_y, fill_width, ENEMY_HEALTHBAR_HEIGHT, fg);
+	}
 }
 
 static void draw_mode(int do_draw, const char *text, int height)
@@ -706,6 +765,7 @@ static void enemy_new(enemy_data *self, encounter *enc)
 	self->width = enc->definition->width;
 	self->height = enc->definition->height;
 	self->hp = enc->definition->hp;
+	self->max_hp = enc->definition->hp;
 	self->level = enc->definition->level;
 	memcpy(&self->meta, &enc->definition->meta, sizeof(self->meta));
 	self->speed = enc->definition->speed;

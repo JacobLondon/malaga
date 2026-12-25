@@ -9,7 +9,7 @@
 #define BULLET_OFFSCREEN 0x3F3F
 #define SIZE_STRAIGHT_WIDTH 20
 #define SIZE_STRAIGHT_HEIGHT 20
-#define VEL_STRAIGHT 500
+#define VEL_STRAIGHT 400
 
 #define ENEMY_SHOOT_FAST .4f
 #define ENEMY_SHOOT_MED .7f
@@ -329,8 +329,8 @@ const char *bullet_lookup_id(int id)
 {
 	static char *player_bullet_list[] = {
 		[BULLET_PLAYER_STRAIGHT] = "bullet_player_straight",
-		[BULLET_PLAYER_LEFT] = "bullet_player_left",
-		[BULLET_PLAYER_RIGHT] = "bullet_player_right",
+		//[BULLET_PLAYER_LEFT] = "bullet_player_left",
+		//[BULLET_PLAYER_RIGHT] = "bullet_player_right",
 		[BULLET_PLAYER_SPIN] = "bullet_player_spin",
 		[BULLET_PLAYER_FLOWER] = "bullet_player_flower",
 		[BULLET_PLAYER_SIN] = "bullet_player_sin",
@@ -628,16 +628,16 @@ void bullet_player_straight(int x, int y, int level)
 		// fallthrough
 	case 3:
 		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 6.f, wrap);
+		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI * 5.f / 6.f, wrap);
+		// fallthrough
+	case 2:
 		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 3.f, wrap);
 		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI * 2.f / 3.f, wrap);
-		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI * 5.f / 6.f, wrap);
-		break;
-	case 2:
-		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 2.f, wrap);
+		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT*5, PI / 2.f, wrap);
 		// fallthrough
 	case 1:
-		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 3.f, wrap);
-		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI * 2.f / 3.f, wrap);
+		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 2.f, wrap);
+		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT*3, PI / 2.f, wrap);
 		break;
 	case 0:
 		insert_bullet(x, y - SIZE_STRAIGHT_HEIGHT, PI / 2.f, wrap);

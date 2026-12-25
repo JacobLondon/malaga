@@ -46,6 +46,8 @@ make zip
 * Level files can define skins and which background to use
 * Sound system (maybe keeping track across modules?)
 * Enemies need to indicate they are hit (visual flashing/parts breaking and audio)
+* Enemy beam attacks need to be telegraphed
+* Indestructible asteroids shouldn't cover enemies
 
 # Requirements
 * Raylib
