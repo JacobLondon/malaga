@@ -11,10 +11,16 @@
 #define SIZE_STRAIGHT_HEIGHT 20
 #define VEL_STRAIGHT 500
 
-#define SHOOT_FAST .15f
-#define SHOOT_MED .33f
-#define SHOOT_INT .4f
-#define SHOOT_SLOW .5f
+#define ENEMY_SHOOT_FAST .4f
+#define ENEMY_SHOOT_MED .7f
+#define ENEMY_SHOOT_INT .9f
+#define ENEMY_SHOOT_SLOW 1.1f
+
+#define PLAYER_SHOOT_INSANE 0.05
+#define PLAYER_SHOOT_FAST .2f
+#define PLAYER_SHOOT_MED .35f
+#define PLAYER_SHOOT_INT .45f
+#define PLAYER_SHOOT_SLOW .55f
 
 #define PARABOLA_RIGHT 0.1f
 #define PARABOLA_LEFT 0.2f
@@ -79,31 +85,31 @@ static HITTABLE_OBJECT *enemies[ENEMY_HITTABLES];
 static HITTABLE_OBJECT *players[PLAYER_HITTABLES];
 
 static wrapper wrap_enemy_none      = DEFINE_WRAPPER(bullet_enemy_none,      move_straight, players, 20, 20, 9999.f);
-static wrapper wrap_enemy_straight  = DEFINE_WRAPPER(bullet_enemy_straight,  move_straight, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_left      = DEFINE_WRAPPER(bullet_enemy_left,      move_straight, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_right     = DEFINE_WRAPPER(bullet_enemy_right,     move_straight, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_spin      = DEFINE_WRAPPER(bullet_enemy_spin,      move_straight, players, 20, 20, SHOOT_SLOW);
-static wrapper wrap_enemy_flower    = DEFINE_WRAPPER(bullet_enemy_flower,    move_straight, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_sin       = DEFINE_WRAPPER(bullet_enemy_sin,       move_sin,      players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_sin_wide  = DEFINE_WRAPPER(bullet_enemy_sin_wide,  move_sin_wide, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_cos       = DEFINE_WRAPPER_NAME("bullet_enemy_cos",      bullet_enemy_sin,       move_cos,      players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_cos_wide  = DEFINE_WRAPPER_NAME("bullet_enemy_cos_wide", bullet_enemy_sin_wide,  move_cos_wide, players, 20, 20, SHOOT_INT);
-static wrapper wrap_enemy_big       = DEFINE_WRAPPER(bullet_enemy_big,       move_big,      players, 20, 20, SHOOT_SLOW);
-static wrapper wrap_enemy_beam      = DEFINE_WRAPPER(bullet_enemy_beam,      move_beam,     players, 20, 20, SHOOT_FAST);
+static wrapper wrap_enemy_straight  = DEFINE_WRAPPER(bullet_enemy_straight,  move_straight, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_left      = DEFINE_WRAPPER(bullet_enemy_left,      move_straight, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_right     = DEFINE_WRAPPER(bullet_enemy_right,     move_straight, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_spin      = DEFINE_WRAPPER(bullet_enemy_spin,      move_straight, players, 20, 20, ENEMY_SHOOT_SLOW);
+static wrapper wrap_enemy_flower    = DEFINE_WRAPPER(bullet_enemy_flower,    move_straight, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_sin       = DEFINE_WRAPPER(bullet_enemy_sin,       move_sin,      players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_sin_wide  = DEFINE_WRAPPER(bullet_enemy_sin_wide,  move_sin_wide, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_cos       = DEFINE_WRAPPER_NAME("bullet_enemy_cos",      bullet_enemy_sin,       move_cos,      players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_cos_wide  = DEFINE_WRAPPER_NAME("bullet_enemy_cos_wide", bullet_enemy_sin_wide,  move_cos_wide, players, 20, 20, ENEMY_SHOOT_INT);
+static wrapper wrap_enemy_big       = DEFINE_WRAPPER(bullet_enemy_big,       move_big,      players, 20, 20, ENEMY_SHOOT_SLOW);
+static wrapper wrap_enemy_beam      = DEFINE_WRAPPER(bullet_enemy_beam,      move_beam,     players, 20, 20, ENEMY_SHOOT_FAST);
 
 static wrapper wrap_player_none     = DEFINE_WRAPPER_NAME("bullet_player_none", bullet_enemy_none,      move_straight, players, 20, 20, 9999.f);
-static wrapper wrap_player_straight = DEFINE_WRAPPER(bullet_player_straight, move_straight, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_left     = DEFINE_WRAPPER(bullet_player_left,     move_straight, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_right    = DEFINE_WRAPPER(bullet_player_right,    move_straight, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_spin     = DEFINE_WRAPPER(bullet_player_spin,     move_straight, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_flower   = DEFINE_WRAPPER(bullet_player_flower,   move_straight, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_sin      = DEFINE_WRAPPER(bullet_player_sin,      move_sin,      enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_sin_wide = DEFINE_WRAPPER(bullet_player_sin_wide, move_sin_wide, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_cos      = DEFINE_WRAPPER_NAME("bullet_player_cos",      bullet_player_sin,      move_cos,      enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_cos_wide = DEFINE_WRAPPER_NAME("bullet_player_cos_wide", bullet_player_sin_wide, move_cos_wide, enemies, 20, 20, SHOOT_FAST);
-static wrapper wrap_player_big      = DEFINE_WRAPPER(bullet_player_big,      move_big,      enemies, 20, 20, 0.45);
-static wrapper wrap_player_beam     = DEFINE_WRAPPER(bullet_player_beam,     move_beam,     enemies, 20, 20, 0.05);
-static wrapper wrap_player_parabola = DEFINE_WRAPPER(bullet_player_parabola, move_parabola, enemies, 20, 20, 0.35);
+static wrapper wrap_player_straight = DEFINE_WRAPPER(bullet_player_straight, move_straight, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_left     = DEFINE_WRAPPER(bullet_player_left,     move_straight, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_right    = DEFINE_WRAPPER(bullet_player_right,    move_straight, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_spin     = DEFINE_WRAPPER(bullet_player_spin,     move_straight, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_flower   = DEFINE_WRAPPER(bullet_player_flower,   move_straight, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_sin      = DEFINE_WRAPPER(bullet_player_sin,      move_sin,      enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_sin_wide = DEFINE_WRAPPER(bullet_player_sin_wide, move_sin_wide, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_cos      = DEFINE_WRAPPER_NAME("bullet_player_cos",      bullet_player_sin,      move_cos,      enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_cos_wide = DEFINE_WRAPPER_NAME("bullet_player_cos_wide", bullet_player_sin_wide, move_cos_wide, enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_big      = DEFINE_WRAPPER(bullet_player_big,      move_big,      enemies, 20, 20, PLAYER_SHOOT_FAST);
+static wrapper wrap_player_beam     = DEFINE_WRAPPER(bullet_player_beam,     move_beam,     enemies, 20, 20, PLAYER_SHOOT_INSANE);
+static wrapper wrap_player_parabola = DEFINE_WRAPPER(bullet_player_parabola, move_parabola, enemies, 20, 20, PLAYER_SHOOT_FAST);
 
 static wrapper *wrappers[] = {
 	&wrap_enemy_none,

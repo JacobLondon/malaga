@@ -267,6 +267,9 @@ void game_update(void)
 	}
 
 	if (encounter_done()) {
+		if (encounterndx > -1) {
+			player_eat_drop(&player, drop_level(1));
+		}
 		encounter_next();
 	}
 
