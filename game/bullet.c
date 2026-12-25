@@ -532,6 +532,35 @@ void bullet_enemy_flower(int x, int y, int level)
 		bullet_enemy_flower(x + 100, y, 2);
 		bullet_enemy_flower(x - 100, y, 2);
 		break;
+	case 998: {
+		// Ruins Relic Overlord: 3-phase rotating pattern (2s per phase)
+		int phase = ((int)(now * 0.5)) % 3;
+		if (phase == 0) {
+			// Twin flanking beams + diagonal bloom from the core
+			bullet_enemy_beam(x - 80, y, 1);
+			bullet_enemy_beam(x + 80, y, 1);
+			bullet_enemy_flower(x, y, 1);
+		}
+		else if (phase == 1) {
+			// Dual sweeping spiral curtains + cardinal core burst
+			bullet_enemy_spin(x - 70, y + 20, 2);
+			bullet_enemy_spin(x + 70, y + 20, 2);
+			bullet_enemy_flower(x, y, 0);
+		}
+		else {
+			// Heavy central barrage + flanking diagonal blooms
+			bullet_enemy_big(x, y + 20, 2);
+			bullet_enemy_flower(x - 95, y, 1);
+			bullet_enemy_flower(x + 95, y, 1);
+		}
+		break;
+	}
+	case 997:
+		// Ruins Warden mid-boss: alternating +/X flower + sweeping spin + heavy core
+		bullet_enemy_flower(x, y, ((int)(now * 2.5)) % 2);
+		bullet_enemy_spin(x, y, 1);
+		bullet_enemy_big(x, y, 0);
+		break;
 	default: // fallthrough
 	case 2:
 		insert_bullet(x, y, 0, &wrap_enemy_flower);

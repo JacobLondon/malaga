@@ -13,6 +13,7 @@ Atmospheres (header):
 - Sunspot
 - Flyby
 - PlanetField
+- Ruins
 
 Enemy Moves:
 - down

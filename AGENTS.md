@@ -81,7 +81,7 @@ Core gameplay subsystems:
 - **Bullets (`bullet.h`, `bullet.c`):** Pool-based bullet wrappers (`DEFINE_WRAPPER` / `DEFINE_WRAPPER_NAME`, 256 bullets per wrapper). Each wrapper loads `<skindir>/<wrapper_name>.png` (falling back to a colored rectangle) and tests collisions against registered `HITTABLE_OBJECT` pointers.
 - **Drops (`drop.h`, `drop_manager.h`):** 20% drop chance on enemy death (`DROP_LEVEL`, `DROP_BULLET`, `DROP_HEALTH`, `DROP_SPEED`). Uses `<skindir>/drop.png`.
 - **Maps (`map.h`, `map.c`):** Parses `.mg` files into `enemy_definition` and `encounter` arrays plus `struct MapHeader` (`atmosphere`, `music`). Falls back to hardcoded default encounters if loading/parsing fails.
-- **Atmospheres (`atmos.h`, `atmos.c`):** Registers all named animated backdrops (`Default`, `Asteroid`, `Dark`, `Sunspot`, `Flyby`, `PlanetField`) using `rlu/atmosphere.h`.
+- **Atmospheres (`atmos.h`, `atmos.c`):** Registers all named animated backdrops (`Default`, `Asteroid`, `Dark`, `Sunspot`, `Flyby`, `PlanetField`, `Ruins`) using `rlu/atmosphere.h`.
 - **Scoring (`score.h`, `score.c`, `scorefile.h`, `scorefile.c`):** Tracks points and combo multiplier during play; persists sorted binary `Score` records in `<mapname>.sc` alongside `<mapname>.mg`.
 - **Asset constants (`data.h`):** Centralizes filenames, directories (`maps`, `skins`), and extensions (`.mg`, `.sc`).
 
@@ -106,7 +106,7 @@ m.generate()
 ```
 
 Reference values supported by `mg.lua`, `game/map.c`, `game/atmos.c`, `game/mod_game.c`, and `game/bullet.c`:
-- **Atmospheres (`m.header`):** `Default`, `Asteroid`, `Dark`, `Sunspot`, `Flyby`, `PlanetField`
+- **Atmospheres (`m.header`):** `Default`, `Asteroid`, `Dark`, `Sunspot`, `Flyby`, `PlanetField`, `Ruins`
 - **Enemy `move`:** `down`, `downleft`, `downright`, `downsin`, `downcos`, `downstop`, `horzright`, `horzleft`, `horzrightstop`, `horzleftstop` (`meta` sets stop duration in seconds for `*stop` moves)
 - **Enemy `shoot`** (`mg.lua` prepends `bullet_enemy_`): `straight`, `left`, `right`, `spin`, `flower`, `sin`, `sin_wide`, `cos`, `cos_wide`, `big`, `beam`
 - **Encounter limits:** At most `ENCOUNTER_ENEMIES_MAX` (32) enemies per `m.defencounter` block.
