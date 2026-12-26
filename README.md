@@ -48,6 +48,7 @@ make zip
 * Enemies need to indicate they are hit (visual flashing/parts breaking and audio)
 * Enemy beam attacks need to be telegraphed
 * Indestructible asteroids shouldn't cover enemies
+* picking up big while big crashes the game??
 
 # Requirements
 * Raylib

@@ -9,10 +9,8 @@ typedef struct item_drop {
 		DROP_LEVEL,
 		DROP_BULLET,
 		DROP_HEALTH,
-		DROP_COUNT,
-
-		// anything here and beyond won't get dropped
 		DROP_SPEED,
+		DROP_COUNT,
 	} type;
 	union {
 		int none;
